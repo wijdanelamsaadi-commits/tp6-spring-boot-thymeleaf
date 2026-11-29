@@ -42,8 +42,10 @@
 				<td th:text="${student.age}"></td>
 				<td class="actions">
 					<a class="button" th:href="@{/students/edit/{id}(id=${student.id})}">Edit</a>
-					<a class="button danger" th:href="@{/students/delete/{id}(id=${student.id})}"
-					   onclick="return confirm('Delete this student?')">Delete</a>
+					<form method="post" th:action="@{/students/delete/{id}(id=${student.id})}"
+                          style="display: inline" onsubmit="return confirm('Delete this student?')">
+                        <button type="submit" class="button danger">Delete</button>
+                    </form>
 				</td>
 			</tr>
 			</tbody>

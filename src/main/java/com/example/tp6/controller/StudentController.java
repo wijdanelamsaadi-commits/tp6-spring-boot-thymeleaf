@@ -59,7 +59,7 @@ public class StudentController {
 		return "students/form";
 	}
 
-	@GetMapping("/delete/{id}")
+	@PostMapping("/delete/{id}")
 	public String deleteStudent(@PathVariable Long id, RedirectAttributes redirectAttributes) {
 		studentService.deleteById(id);
 		redirectAttributes.addFlashAttribute("message", "Student deleted successfully");
